@@ -1,0 +1,33 @@
+﻿@model CVWebsite.Models.TaxCalculation
+
+<div class="container mt-4">
+    <h1>Tax Calculator</h1>
+    <hr />
+
+    <form method="post" asp-controller="CV" asp-action="TaxCalculator">
+        <div class="form-group mb-3">
+            <label for="income" class="form-label">Annual Income</label>
+            <input type="number" id="income" name="income" class="form-control" step="0.01" placeholder="50000" required />
+        </div>
+
+        <div class="form-group mb-3">
+            <label for="country" class="form-label">Country:</label>
+            <select id="country" name="country" class="form-select" required>
+                <option value="">Select a country</option>
+                <option value="Nigeria">Nigeria</option>
+                <option value="USA">USA</option>
+                <option value="UK">UK</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Calculate Tax</button>
+    </form>
+
+    @if (ViewBag.TaxResult != null)
+    {
+        <div class="alert alert-success mt-4">
+            <h2>Tax Result</h2>
+            <p>@ViewBag.TaxResult</p>
+        </div>
+    }
+</div>
